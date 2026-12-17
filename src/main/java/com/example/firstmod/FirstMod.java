@@ -2,9 +2,11 @@ package com.example.firstmod;
 
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,6 +27,10 @@ public class FirstMod implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("FirstMod 加载成功！");
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).
+                register(entries -> {
+            entries.accept(Ruby);
+        });
     }
 
 }
